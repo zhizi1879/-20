@@ -51,6 +51,7 @@ def show_home():
     </div>
     """, unsafe_allow_html=True)
 
+    # 功能列表：重新搭配趣味emoji + 分组配色
     modules = [
         {
             "icon": "📊",
@@ -99,13 +100,13 @@ def show_home():
     cols = st.columns(3)
     for idx, item in enumerate(modules):
         with cols[idx % 3]:
-            # 已删除 JS 悬浮事件，纯内联样式，线上稳定渲染
+            # 纯HTML+CSS，无内联JS（方案B）
             st.markdown(f"""
             <div style="
                 background-color: {item['color']};
                 padding: 25px 15px;
                 border-radius: 16px;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
                 text-align: center;
                 margin-bottom: 20px;
             ">
